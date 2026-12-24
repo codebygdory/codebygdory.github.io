@@ -6,6 +6,7 @@
 <title>Guyto Dory | Portfolio</title>
 <meta name="claude:search" content="Engineering portfolio of an electrical engineering student with tabs for About, Resume, Projects, Skills and an interactive Skill Graph: a radial skill tree, a ranked skill chart, and skill detail cards. Light and dark themes; the owner can edit everything.">
 <style>
+@media print{header.nav,#bar,.qc{display:none!important}.cb{display:block!important}.card,.hero{break-inside:avoid}}
 :root{--bg:#f4f6fb;--card:#fff;--ink:#1b2540;--mute:#5d6a87;--line:#e1e6f0;--ac:#3b5bdb;--soft:#eaefff;--sh:0 1px 3px #1b25401a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="dark"]{--bg:#0f1420;--card:#171e2e;--ink:#e8edf8;--mute:#9aa7c4;--line:#27324a;--ac:#7c97ff;--soft:#1f2a47;--sh:none;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -20,7 +21,6 @@ header.nav .w{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-to
 button{font:inherit;cursor:pointer;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 12px}
 button:hover{border-color:var(--ac)}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 #bar{position:sticky;top:0;z-index:6;background:#f2b84b;color:#1b1b1b;padding:8px 20px;display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;font-weight:600}#bar[hidden]{display:none}
-
 #bar button{color:#1b1b1b;background:#ffffffaa;border-color:#0003}
 h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.1;margin:0 0 10px;color:var(--ac)}
 h2{font-size:1.5rem;margin:34px 0 14px}h3{margin:0;font-size:1.05rem}
@@ -109,7 +109,7 @@ const CATS=["Software","Systems","Electrical","Mechanical","Other"],COL={Softwar
 const LV=["","Aware","Beginner","Proficient","Advanced","Go-to expert"],LVD=["","Know what it’s for; courses or tutorials only","Used it with guidance, e.g. in one personal project","Use it on my own; shipped it in a project or job","Designed with it across several projects or jobs; can teach it","The person others come to for it"];
 const V=["about","resume","projects","skills","graph"],VN={about:"About",resume:"Resume",projects:"Projects",skills:"Skills",graph:"Skill Graph"};
 let D=structuredClone(D0),edit=false,db=null,open={},tm=0,rs=0,scat="Electrical",gcat="",sel=-1,gm="graph",sm="hl";
-const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"'"}[c]));
 const get=p=>p.split(".").reduce((o,k)=>o?.[k],D),put=(p,v)=>{const k=p.split("."),l=k.pop();k.reduce((o,x)=>o[x],D)[l]=v};
 const E=(p,t="span")=>`<${t} data-p="${p}"${edit?' contenteditable="true" spellcheck="false"':""}>${esc(get(p))}</${t}>`;
 const url=v=>"https://"+String(v).replace(/^https?:\/\//,""),view=()=>V.includes(location.hash.slice(1))?location.hash.slice(1):"about";
@@ -138,6 +138,8 @@ function skillsV(){const t=tree(),cs=t.c.map(c=>c.n),ct=cs.includes(scat)?scat:c
 return `<h2>Skills</h2><div class="card row"><div><div class="lab">SKILL</div><b>${esc(D.profile.name)}</b><br><span class="mu">${E("profile.role")}</span></div><div><div class="lab">UNLOCKED</div><b>${h.length} / ${n}</b></div><div><div class="lab">AVERAGE LEVEL</div><b>${av}</b></div></div>
 <div class="tabs">${cs.map(x=>`<button data-act="scat" data-n="${esc(x)}" aria-pressed="${x==ct}"><span class="dot" style="background:${col(x)}"></span> ${esc(x)} (${cnt(x)})</button>`).join("")}</div>
 <div class="gr">${c.c.map(g=>`<div class="card" style="margin:0"><b>${esc(g.n)}</b>${g.c.map(k=>`<button class="sr ${k.s=="have"?"":"nx"}" data-act="sk" data-i="${k.i}" aria-current="${sel==k.i}"><span>${esc(k.n)}</span>${k.s=="have"?pips(k.l,col(ct)):"<small>next</small>"}</button>`).join("")}</div>`).join("")}</div><div style="margin-top:14px">${detail()}</div>`}
+function skillsAll(){const t=tree(),n=D.skills.length,h=D.skills.filter(s=>s.s=="have"),av=h.length?(h.reduce((a,s)=>a+s.l,0)/h.length).toFixed(1):"0";
+return `<h2>Skills</h2><div class="card row"><div><div class="lab">SKILL</div><b>${esc(D.profile.name)}</b><br><span class="mu">${esc(D.profile.role)}</span></div><div><div class="lab">UNLOCKED</div><b>${h.length} / ${n}</b></div><div><div class="lab">AVERAGE LEVEL</div><b>${av}</b></div></div>`+t.c.map(c=>`<h3>${esc(c.n)}</h3><div class="gr">${c.c.map(g=>`<div class="card" style="margin:0"><b>${esc(g.n)}</b>${g.c.map(k=>`<div class="sr ${k.s=="have"?"":"nx"}"><span>${esc(k.n)}</span>${k.s=="have"?pips(k.l,col(c.n)):"<small>next</small>"}</div>`).join("")}</div>`).join("")}</div>`).join("")}
 function aboutV(){const P=D.profile;return `<section class="hero"><div class="ph">${P.photo?`<img src="${esc(P.photo)}" alt="Photo of ${esc(P.name)}">`:`<span>${esc(P.first[0]||"")}</span>`}</div><div><h1>Hi, I’m ${E("profile.first")}</h1><p>${E("profile.bio")}</p><div class="pills">${D.chips.map((_,i)=>simple("chips",i)).join("")}${addb("chips","tag")}</div>${edit?`<button data-act="photo">Change photo</button> <p class="mu">Name ${E("profile.name")} · Email ${E("profile.email")} · LinkedIn ${E("profile.linkedin")} · GitHub ${E("profile.github")}</p>`:`<div class="soc"><a href="mailto:${esc(P.email)}" aria-label="Email" title="Email">@</a><a href="${esc(url(P.linkedin))}" aria-label="LinkedIn" title="LinkedIn">in</a><a href="${esc(url(P.github))}" aria-label="GitHub" title="GitHub">GH</a></div>`}<p class="mu">Check out the cards below to learn more about me.</p></div></section>
 <div class="qc"><a href="#resume">Experience</a><a href="#projects">Projects</a><a href="#graph">Skill graph</a><button data-act="goint">Interests</button></div>
 <div class="two"><div class="card"><div class="lab">WHAT I DO</div>${D.does.map((x,i)=>`<div class="do"><span class="ic">${esc((x.t||"?")[0])}</span><div><b>${E("does."+i+".t")}</b><br><small>${E("does."+i+".s")}</small></div>${del("does",i)}</div>`).join("")}${addb("does","area")}</div>
@@ -178,6 +180,8 @@ else if(a=="copy"){navigator.clipboard?.writeText(JSON.stringify(D,null,2));st("
 else if(a=="reset"){D=structuredClone(D0);render();save()}
 }
 $("#file").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{D.profile.photo=r.result;render();save()};r.readAsDataURL(f)});
+window.addEventListener("beforeprint",()=>{$("#vw").innerHTML=aboutV()+resumeV()+`<h2>Projects</h2>${cards("projects","project")}`+skillsAll()});
+window.addEventListener("afterprint",()=>render());
 render();
 </script>
 </body>
