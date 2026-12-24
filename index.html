@@ -160,26 +160,24 @@ window.addEventListener("hashchange",()=>{sel=-1;render();window.scrollTo(0,0)})
 function act(t){const a=t.dataset.act,i=+t.dataset.i,k=t.dataset.a;
 if(a=="edit"){edit=true;$("#bar").hidden=false;$("#adm").hidden=true;render()}
 else if(a=="done"){edit=false;$("#bar").hidden=true;$("#adm").hidden=!db;render()}
-else if(a=="theme"){const d=document.documentElement.dataset.theme=="dark"?"light":"dark";document.documentElement.dataset.theme=d;try{localStorage.setItem("th",d)}catch(e){}}
+else if(a=="theme"){document.documentElement.dataset.theme=document.documentElement.dataset.theme=="dark"?"light":"dark"}
 else if(a=="tog"){open[t.dataset.k]=!open[t.dataset.k];render()}
-else if(a=="scat"){scat=t.dataset.n;render()}
-else if(a=="cat"){gcat=gcat==t.dataset.n?"":t.dataset.n;render()}
-else if(a=="sk"){sel=i;const y=window.scrollY;render();window.scrollTo(0,y)}
+else if(a=="cat"){gcat=gcat==t.dataset.n?"":t.dataset.n;sel=-1;render()}
+else if(a=="gm"){gm=t.dataset.m;sel=-1;render()}
 else if(a=="sort"){sm=t.dataset.m;render()}
-else if(a=="gm"){gm=t.dataset.m;render()}
-else if(a=="goint"){$("#int")?.scrollIntoView()}
-else if(a=="add"){D[k].push(k=="experience"||k=="education"?{title:"New entry",org:"Organization",when:"Dates",stack:"Location",text:"Details."}:k=="projects"?{title:"New project",when:"Date",stack:"Tools",text:"What I built."}:k=="does"?{t:"New area",s:"Details"}:"New");render();save()}
+else if(a=="scat"){scat=t.dataset.n;sel=-1;render()}
+else if(a=="sk"){sel=sel==i?-1:i;render()}
+else if(a=="goint"){$("#int")?.scrollIntoView({behavior:"smooth"})}
 else if(a=="del"){D[k].splice(i,1);render();save()}
-else if(a=="addsk"){D.skills.push({c:"Software",g:"Group",n:"New skill",l:1,s:"next",d:""});skEd();render();save()}
-else if(a=="delsk"){D.skills.splice(i,1);sel=-1;skEd();render();save()}
-else if(a=="photo")$("#file").click();
-else if(a=="copy"){navigator.clipboard?.writeText(JSON.stringify(D)).then(()=>st("Site data copied."),()=>st("Could not copy."))}
-else if(a=="reset"){if(!rs){rs=1;st("Click Reset again to restore the starter content.");setTimeout(()=>{rs=0},4000)}else{D=structuredClone(D0);rs=0;render();save()}}}
-$("#file").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,320/Math.min(im.width,im.height));c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);D.profile.photo=c.toDataURL("image/jpeg",.8);URL.revokeObjectURL(u);render();save()};im.src=u});
-const norm=j=>{const d=structuredClone(D0);Object.keys(j).forEach(k=>{d[k]=k=="profile"?{...d.profile,...j.profile}:j[k]});d.does=d.does.map(x=>typeof x=="string"?{t:x,s:""}:x);d.skills.forEach(s=>{s.d=s.d||""});return d};
-try{const th=localStorage.getItem("th");if(th)document.documentElement.dataset.theme=th}catch(e){}
+else if(a=="add"){const m={chips:"New tag",interests:"New interest",certs:"New certification",does:{t:"Area",s:"Details"},experience:{title:"Role",org:"Organization",when:"2026",stack:"Location",text:"Description"},education:{title:"Degree",org:"School",when:"2029",stack:"Location",text:"Details"},projects:{title:"Project",when:"2026",stack:"Tools",text:"Description"}};D[k].push(structuredClone(m[k]));render();save()}
+else if(a=="addsk"){D.skills.push({c:scat,g:"General",n:"New skill",l:2,s:"have",d:""});render();save()}
+else if(a=="delsk"){D.skills.splice(i,1);sel=-1;render();save()}
+else if(a=="photo"){$("#file").click()}
+else if(a=="copy"){navigator.clipboard?.writeText(JSON.stringify(D,null,2));st("Site data copied to clipboard.")}
+else if(a=="reset"){D=structuredClone(D0);render();save()}
+}
+$("#file").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{D.profile.photo=r.result;render();save()};r.readAsDataURL(f)});
 render();
-(async()=>{try{const c=window.claude&&await claude.use("db");if(!c)return;db=c;$("#adm").hidden=edit;const s=await c.doc("site/main").get();if(s.exists&&!edit){D=norm(JSON.parse(s.data().json));render()}}catch(e){}})();
 </script>
 </body>
 </html>
