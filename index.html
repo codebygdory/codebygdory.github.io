@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guyto Dory | Portfolio</title>
+<meta name="claude:search" content="Engineering portfolio of an electrical engineering student with tabs for About, Resume, Projects, Skills and an interactive Skill Graph: a radial skill tree, a ranked skill chart, and skill detail cards. Light and dark themes; the owner can edit everything.">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1b2540;--mute:#5d6a87;--line:#e1e6f0;--ac:#3b5bdb;--soft:#eaefff;--sh:0 1px 3px #1b25401a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#171e2e;--ink:#e8edf8;--mute:#9aa7c4;--line:#27324a;--ac:#7c97ff;--soft:#1f2a47;--sh:none;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+header.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.nav .w{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.brand{font-weight:700;margin-right:auto}
+#tabs{display:flex;gap:4px;flex-wrap:wrap}
+#tabs a{color:var(--mute);text-decoration:none;padding:6px 14px;border-radius:8px;font-weight:600;font-size:.95rem}
+#tabs a:hover{color:var(--ink)}#tabs a.on{background:var(--soft);color:var(--ac)}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 12px}
+button:hover{border-color:var(--ac)}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#bar{position:sticky;top:0;z-index:6;background:#f2b84b;color:#1b1b1b;padding:8px 20px;display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;font-weight:600}
+#bar button{color:#1b1b1b;background:#ffffffaa;border-color:#0003}
+h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.1;margin:0 0 10px;color:var(--ac)}
+h2{font-size:1.5rem;margin:34px 0 14px}h3{margin:0;font-size:1.05rem}
+a{color:var(--ac)}p{margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:18px;margin-bottom:14px}
+.hero{display:grid;grid-template-columns:230px 1fr;gap:34px;align-items:center;padding:34px 0 8px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.ph{width:210px;height:210px;border-radius:50%;border:6px solid var(--card);box-shadow:0 4px 18px #1b254033;background:var(--soft);display:grid;place-items:center;overflow:hidden;font-size:3rem;font-weight:700;color:var(--ac)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:2px 12px;font-size:.9rem;color:var(--mute);display:inline-flex;gap:6px;align-items:center}
+.pill button{border:0;background:none;padding:0 2px;color:var(--ac)}
+.soc{display:flex;gap:10px;margin:12px 0}
+.soc a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:.8rem}
+.soc a:hover{border-color:var(--ac)}
+.qc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
+.qc a,.qc button{display:flex;gap:10px;align-items:center;justify-content:center;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);text-decoration:none;color:var(--ink);font-weight:600}
+.qc a:hover,.qc button:hover{border-color:var(--ac);color:var(--ac)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.lab{font-size:.75rem;letter-spacing:.08em;color:var(--mute);font-weight:700;margin-bottom:12px}
+.do{display:flex;gap:12px;align-items:center;margin:12px 0}
+.ic{width:42px;height:42px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+small,.mu{color:var(--mute)}
+.lg{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:.92rem}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ch{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;background:none;padding:0;color:inherit;font:inherit}
+.cb{display:none;margin-top:8px}.open .cb{display:block}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button[aria-pressed=true]{background:var(--ac);color:#fff;border-color:var(--ac)}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.sr{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:6px;text-align:left;gap:8px}
+.sr.nx{opacity:.55;border-style:dashed}.sr[aria-current=true]{border-color:var(--ac);background:var(--soft)}
+.pips{display:inline-flex;gap:2px}.pips i{width:8px;height:8px;border-radius:50%;background:var(--line)}.pips i.f{background:var(--c)}
+svg.rg{width:100%;max-width:640px;height:auto;display:block;margin:0 auto}
+.rg text{font:600 11px system-ui,sans-serif;fill:var(--ink)}.rg [data-act]{cursor:pointer}
+.bar{display:grid;grid-template-columns:minmax(120px,230px) 1fr 40px;gap:10px;align-items:center;width:100%;border:0;background:none;padding:4px 0;text-align:left}
+.bar i{display:block;height:14px;border-radius:4px}.bar.un i{border:2px dashed var(--line);background:none}
+.leg5{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;font-size:.85rem;margin-bottom:14px}
+table.ed{width:100%;border-collapse:collapse;font-size:.88rem}.ed td{padding:3px}
+.ed input,.ed select{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px}
+[contenteditable=true]{outline:1px dashed #d98c1f;outline-offset:2px;min-width:2ch}
+.add{margin-top:6px}
+</style>
+</head>
+<body>
+<div id="bar" hidden><span>Editing. <span id="st">Changes save automatically.</span></span><button data-act="done">Done</button><button data-act="copy">Copy site data</button><button data-act="reset">Reset to starter</button></div>
+<header class="nav"><div class="w"><span class="brand" id="brand"></span><nav id="tabs" aria-label="Pages"></nav><button id="th" data-act="theme" aria-label="Switch light or dark theme">Theme</button><button id="adm" data-act="edit" hidden>Edit site</button></div></header>
+<main class="w" id="vw"></main>
+<div class="w" id="sked" hidden></div>
+<input type="file" id="file" accept="image/*" hidden>
+<script>
+/* Starter content (your saved edits are merged in on load). Owner: use "Edit site" while signed in. */
+const D0={
+profile:{first:"Guyto",name:"Guyto Dory",headline:"Electrical Engineering student at the University of Illinois Chicago",role:"Electrical Engineer in training",email:"gdory@uic.edu",linkedin:"linkedin.com/in/guyto-dory-13992b3b3",github:"github.com/codebygdory",photo:"photo.jpg",
+bio:"Hi, I’m Guyto Dory—an Electrical Engineering student at the University of Illinois Chicago (UIC) focused on hardware design, embedded systems, and software optimization. I build hardware from the ground up, working across analog circuits, custom PCB design, and microcontroller firmware in C/C++ and Arduino. On the software and analysis side, I use MATLAB for signal processing and mathematical modeling, alongside Python for efficient algorithms and data manipulation. Right now, I’m expanding my focus toward semiconductors, power systems, and FPGA/digital hardware. Outside the lab, I’m trilingual, active in student engineering organizations, and committed to community service—bringing both hands-on technical execution and collaborative leadership to every team I join."},
+chips:["Based in Chicago, IL","Trilingual","IEEE and NSBE member"],
+does:[{t:"Hardware",s:"Analog circuits, PCB design"},{t:"Software",s:"C++, Python, MATLAB, embedded"},{t:"Systems",s:"Diagnostics, telemetry, automation"}],
+experience:[
+{title:"Electrical Engineering Extern",org:"Operation Autopilot",when:"Aug 2026",stack:"Chicago, IL",text:"Evaluated robotics systems and electrical infrastructure in a high-throughput fulfillment facility, monitored equipment telemetry during peak windows, and worked with field engineers on diagnostics."},
+{title:"Cashier",org:"Food4Less",when:"Jun 2024 to Aug 2025",stack:"Dolton, IL",text:"Audited transactions against inventory and ran power-cycle diagnostics on networked POS terminals."},
+{title:"Cashier",org:"KFC",when:"Mar 2023 to Jun 2024",stack:"Dolton, IL",text:"Diagnosed POS software errors from system logs and maintained schedules and inventory spreadsheets."}],
+education:[{title:"B.S. Electrical Engineering",org:"University of Illinois Chicago",when:"Expected May 2029",stack:"Chicago, IL",text:"Coursework: ECE 115, Intro to Computer Science (C/C++), Circuit Analysis, Calculus II and III, Physics for Engineers. Clubs: IEEE, NSBE."}],
+certs:["MathWorks Onramps: MATLAB, Simulink, Simscape, Circuit Simulation (Aug 2026)","OSHA General Industry Safety (Oct 2023)","Coursera / U. Michigan: Python Data Structures; Using Python to Access Web Data (May 2026)"],
+projects:[
+{title:"Tube Screamer-style overdrive pedal",when:"Aug 2026 to present",stack:"KiCad, LTspice, TL072",text:"9V analog overdrive with switchable diode clipping, tone control, and volume. Simulated in LTspice, laid out as a 75 x 55 mm 2-layer PCB, DRC-clean with schematic parity. Fabrication and build in progress."},
+{title:"Multi-Sensor Home Security System",when:"Mar 2026",stack:"C++, Arduino Uno",text:"Self-calibrating intrusion detector with sensitivity modes, hysteresis filtering, and a Morse-code SOS alarm."},
+{title:"Ultimate Weather Station",when:"Apr 2026",stack:"C++, Arduino Uno, DHT11",text:"Computes heat index and dew point in real time with custom LCD glyphs for trends."},
+{title:"Smart Control Panel",when:"May 2026",stack:"C++, Arduino Uno, EEPROM",text:"Joystick dashboard with saved alert thresholds, severity-scaled buzzer feedback, and trend detection."},
+{title:"Handheld Multi-Game Console",when:"Jul 2026",stack:"C++, Arduino Uno, EEPROM",text:"Six games with saved high scores and a minimax Tic-Tac-Toe AI that never loses."},
+{title:"Circuit Simulation and Analysis",when:"Fall 2026",stack:"LTspice, UIC ECE 115",text:"Resistive networks, RC transients, and a half-wave rectifier with and without smoothing."}],
+interests:["Semiconductors and ASIC design","Power systems","FPGA and digital hardware","Embedded systems","Power electronics","Controls and automation"],
+/* skills: c category, g group, n skill, l level 1-5 (self-assessed), s have|next, d note */
+skills:[
+{c:"Software",g:"Languages",n:"C++",l:3,s:"have",d:"Used across my Arduino projects."},{c:"Software",g:"Languages",n:"Python",l:3,s:"have",d:""},{c:"Software",g:"Languages",n:"C",l:3,s:"have",d:""},{c:"Software",g:"Languages",n:"MATLAB",l:3,s:"have",d:"Signal processing and modeling in ECE 115."},
+{c:"Software",g:"Languages",n:"Verilog",l:1,s:"next",d:"Planned for FPGA work."},{c:"Software",g:"Tools",n:"Simulink",l:2,s:"have",d:""},{c:"Software",g:"Tools",n:"Embedded C (STM32)",l:1,s:"next",d:""},
+{c:"Electrical",g:"Analog",n:"Op-amp circuits",l:3,s:"have",d:"Overdrive pedal: buffers, gain stage, tone control."},{c:"Electrical",g:"Analog",n:"Filters and tone control",l:2,s:"have",d:""},{c:"Electrical",g:"Analog",n:"Circuit analysis",l:3,s:"have",d:""},
+{c:"Electrical",g:"Simulation",n:"LTspice",l:3,s:"have",d:"DC, AC, and transient analysis of the pedal."},{c:"Electrical",g:"PCB design",n:"KiCad schematics",l:3,s:"have",d:""},{c:"Electrical",g:"PCB design",n:"PCB layout",l:3,s:"have",d:"2-layer through-hole board with a ground plane."},{c:"Electrical",g:"PCB design",n:"Gerber and fab files",l:2,s:"have",d:""},
+{c:"Electrical",g:"Embedded",n:"Arduino",l:4,s:"have",d:"Five projects."},{c:"Electrical",g:"Embedded",n:"I2C, PWM, EEPROM",l:3,s:"have",d:""},
+{c:"Electrical",g:"Digital",n:"FPGA design",l:1,s:"next",d:""},{c:"Electrical",g:"Power",n:"Power electronics",l:1,s:"next",d:""},{c:"Electrical",g:"Power",n:"Power systems analysis",l:1,s:"next",d:""},
+{c:"Systems",g:"Automation",n:"Robotics systems",l:2,s:"have",d:"Observed during my extern role."},{c:"Systems",g:"Automation",n:"Telemetry monitoring",l:2,s:"have",d:""},{c:"Systems",g:"Automation",n:"Controls",l:1,s:"next",d:""},{c:"Systems",g:"Diagnostics",n:"Fault troubleshooting",l:3,s:"have",d:""},
+{c:"Mechanical",g:"CAD",n:"SolidWorks",l:1,s:"next",d:""},{c:"Mechanical",g:"Build",n:"Enclosure fabrication",l:1,s:"next",d:"Hammond 1590BB pedal enclosure."},
+{c:"Other",g:"Office",n:"Excel",l:3,s:"have",d:""},{c:"Other",g:"Design",n:"Revit (MEP)",l:1,s:"next",d:""}]
+};
+const CATS=["Software","Systems","Electrical","Mechanical","Other"],COL={Software:"#3a63c4",Systems:"#7b4bb6",Electrical:"#b8941f",Mechanical:"#c2632b",Other:"#2a9d6f"},col=c=>COL[c]||"#5b6b8c";
+const LV=["","Aware","Beginner","Proficient","Advanced","Go-to expert"],LVD=["","Know what it’s for; courses or tutorials only","Used it with guidance, e.g. in one personal project","Use it on my own; shipped it in a project or job","Designed with it across several projects or jobs; can teach it","The person others come to for it"];
+const V=["about","resume","projects","skills","graph"],VN={about:"About",resume:"Resume",projects:"Projects",skills:"Skills",graph:"Skill Graph"};
+let D=structuredClone(D0),edit=false,db=null,open={},tm=0,rs=0,scat="Electrical",gcat="",sel=-1,gm="graph",sm="hl";
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const get=p=>p.split(".").reduce((o,k)=>o?.[k],D),put=(p,v)=>{const k=p.split("."),l=k.pop();k.reduce((o,x)=>o[x],D)[l]=v};
+const E=(p,t="span")=>`<${t} data-p="${p}"${edit?' contenteditable="true" spellcheck="false"':""}>${esc(get(p))}</${t}>`;
+const url=v=>"https://"+String(v).replace(/^https?:\/\//,""),view=()=>V.includes(location.hash.slice(1))?location.hash.slice(1):"about";
+const del=(a,i)=>edit?`<button data-act="del" data-a="${a}" data-i="${i}" aria-label="Remove">×</button>`:"",addb=(a,l)=>edit?`<button class="add" data-act="add" data-a="${a}">+ Add ${l}</button>`:"";
+function tree(){const r={n:"Skills",c:[]},kid=(p,n)=>{let x=p.c.find(y=>y.n===n);if(!x){x={n,c:[]};p.c.push(x)}return x};D.skills.forEach((s,i)=>kid(kid(r,s.c),s.g||"General").c.push({n:s.n,l:s.l,s:s.s,c0:s.c,i}));r.c.sort((a,b)=>CATS.indexOf(a.n)-CATS.indexOf(b.n));return r}
+const wt=n=>n.c?Math.max(1,n.c.reduce((a,x)=>a+wt(x),0)):1,cnt=c=>D.skills.filter(s=>s.c==c&&s.s=="have").length;
+function simple(a,i){return `<div class="pill">${E(a+"."+i)}${del(a,i)}</div>`}
+function cards(a,sub){return D[a].map((x,i)=>{const k=a+i,o=edit||open[k],T=edit?"div":"button";return `<div class="card${o?" open":""}"><${T} class="ch" data-act="${edit?"none":"tog"}" data-k="${k}"><b>${E(a+"."+i+".title")}${x.org!==undefined?" · "+E(a+"."+i+".org"):""}</b><small>${E(a+"."+i+".when")}</small></${T}><div class="cb"><p class="mu">${E(a+"."+i+".stack")}</p><p>${E(a+"."+i+".text")}</p>${edit?`<button data-act="del" data-a="${a}" data-i="${i}">Remove this</button>`:""}</div></div>`}).join("")+addb(a,sub)}
+function radial(mini){const t=tree(),T=2*Math.PI,tot=wt(t),P=(r,a)=>[280+r*Math.cos(a),280+r*Math.sin(a)];let s="",n="",l="",a=-Math.PI/2;
+t.c.forEach(c=>{const sc=T*wt(c)/tot,dim=!mini&&gcat&&gcat!=c.n,op=dim?.12:1,cm=a+sc/2,cp=P(70,cm),h=col(c.n);s+=`<line x1="280" y1="280" x2="${cp[0]}" y2="${cp[1]}" stroke="${h}" opacity="${op}"/>`;let b=a;
+c.c.forEach(g=>{const sg=sc*wt(g)/wt(c),gp=P(150,b+sg/2),sl=sg/g.c.length;s+=`<line x1="${cp[0]}" y1="${cp[1]}" x2="${gp[0]}" y2="${gp[1]}" stroke="${h}" opacity="${op}"/>`;let e=b;
+g.c.forEach(k=>{const an=e+sl/2,lp=P(235,an),have=k.s=="have";s+=`<line x1="${gp[0]}" y1="${gp[1]}" x2="${lp[0]}" y2="${lp[1]}" stroke="${h}" opacity="${op}"/>`;
+n+=`<circle cx="${lp[0]}" cy="${lp[1]}" r="${have?3+k.l*1.6:4}" fill="${have?h:"var(--card)"}" stroke="${h}" stroke-width="1.5" opacity="${op}" ${mini?"":`data-act="sk" data-i="${k.i}" tabindex="0" role="button" aria-label="${esc(k.n)}"`}><title>${esc(k.n)}</title></circle>`;
+if(!mini&&gcat==c.n){const d=an*180/Math.PI,fl=Math.cos(an)<0,q=P(247,an);l+=`<text transform="translate(${q[0]} ${q[1]}) rotate(${fl?d+180:d})" text-anchor="${fl?"end":"start"}" dy="4">${esc(k.n)}</text>`}e+=sl});
+n+=`<circle cx="${gp[0]}" cy="${gp[1]}" r="4" fill="var(--card)" stroke="${h}" opacity="${op}"/>`;b+=sg});
+const lp2=P(92,cm);n+=`<circle cx="${cp[0]}" cy="${cp[1]}" r="11" fill="${h}" opacity="${op}" ${mini?"":`data-act="cat" data-n="${c.n}" tabindex="0" role="button" aria-label="${c.n}"`}/>`;if(!mini)l+=`<text x="${lp2[0]}" y="${lp2[1]}" text-anchor="middle" dy="4" style="font-size:13px">${esc(c.n)}</text>`;a+=sc});
+return `<svg class="rg" viewBox="${mini?"20 20 520 520":"-90 0 740 560"}" role="img" aria-label="Radial skill graph">${s}${n}<circle cx="280" cy="280" r="32" fill="var(--ink)"/><text x="280" y="284" text-anchor="middle" style="fill:var(--bg)">${esc(D.profile.first)}</text>${l}</svg>`}
+const pips=(l,c)=>`<span class="pips" style="--c:${c}">${[1,2,3,4,5].map(x=>`<i class="${x<=l?"f":""}"></i>`).join("")}</span>`;
+function detail(){const s=D.skills[sel];if(!s)return "";const h=s.s=="have";return `<div class="card"><div class="lab">${esc(s.c)} › ${esc(s.g)}</div><h3 style="color:${col(s.c)}">${esc(s.n)}</h3><p>${h?`Level ${s.l} / 5 · ${LV[s.l]}. <span class="mu">${LVD[s.l]}</span>`:"Next to unlock."}</p>${s.d?`<p>${esc(s.d)}</p>`:""}</div>`}
+function rank(){const a=D.skills.map((s,i)=>({...s,i})),h=a.filter(s=>s.s=="have"),u=a.filter(s=>s.s!="have"),az=(x,y)=>x.n.localeCompare(y.n);
+h.sort({hl:(x,y)=>y.l-x.l||az(x,y),lh:(x,y)=>x.l-y.l||az(x,y),az,dis:(x,y)=>CATS.indexOf(x.c)-CATS.indexOf(y.c)||y.l-x.l||az(x,y)}[sm]);
+return `<div class="tabs">${[["hl","High to low"],["lh","Low to high"],["az","A to Z"],["dis","By discipline"]].map(b=>`<button data-act="sort" data-m="${b[0]}" aria-pressed="${sm==b[0]}">${b[1]}</button>`).join("")}</div>`+h.map(s=>`<button class="bar" data-act="sk" data-i="${s.i}"><span><span class="dot" style="background:${col(s.c)}"></span> ${esc(s.n)}</span><i style="width:${s.l*20}%;background:${col(s.c)}"></i><span>${s.l}</span></button>`).join("")+u.map(s=>`<button class="bar un" data-act="sk" data-i="${s.i}"><span><span class="dot" style="background:${col(s.c)}"></span> ${esc(s.n)}</span><i style="width:12%"></i><span>next</span></button>`).join("")}
+function graphV(){const lv=`<div class="leg5">${[1,2,3,4,5].map(x=>`<div><b>Lv ${x} · ${LV[x]}</b><br><small>${LVD[x]}</small></div>`).join("")}</div>`;
+return `<h2>Skill Graph</h2><div class="card">${lv}<div class="tabs">${[["graph","Graph"],["rank","Ranking"]].map(b=>`<button data-act="gm" data-m="${b[0]}" aria-pressed="${gm==b[0]}">${b[1]}</button>`).join("")}</div>${gm=="graph"?`<p class="mu">Click a discipline to show its skills, then a dot for details. Bigger dots are stronger skills; hollow dots are skills I’m unlocking next.</p>${radial(false)}`:rank()}</div>${detail()}`}
+function skillsV(){const t=tree(),cs=t.c.map(c=>c.n),ct=cs.includes(scat)?scat:cs[0],c=t.c.find(x=>x.n==ct),n=D.skills.length,h=D.skills.filter(s=>s.s=="have"),av=h.length?(h.reduce((a,s)=>a+s.l,0)/h.length).toFixed(1):"0";
+return `<h2>Skills</h2><div class="card row"><div><div class="lab">SKILL</div><b>${esc(D.profile.name)}</b><br><span class="mu">${E("profile.role")}</span></div><div><div class="lab">UNLOCKED</div><b>${h.length} / ${n}</b></div><div><div class="lab">AVERAGE LEVEL</div><b>${av}</b></div></div>
+<div class="tabs">${cs.map(x=>`<button data-act="scat" data-n="${esc(x)}" aria-pressed="${x==ct}"><span class="dot" style="background:${col(x)}"></span> ${esc(x)} (${cnt(x)})</button>`).join("")}</div>
+<div class="gr">${c.c.map(g=>`<div class="card" style="margin:0"><b>${esc(g.n)}</b>${g.c.map(k=>`<button class="sr ${k.s=="have"?"":"nx"}" data-act="sk" data-i="${k.i}" aria-current="${sel==k.i}"><span>${esc(k.n)}</span>${k.s=="have"?pips(k.l,col(ct)):"<small>next</small>"}</button>`).join("")}</div>`).join("")}</div><div style="margin-top:14px">${detail()}</div>`}
+function aboutV(){const P=D.profile;return `<section class="hero"><div class="ph">${P.photo?`<img src="${esc(P.photo)}" alt="Photo of ${esc(P.name)}">`:`<span>${esc(P.first[0]||"")}</span>`}</div><div><h1>Hi, I’m ${E("profile.first")}</h1><p>${E("profile.bio")}</p><div class="pills">${D.chips.map((_,i)=>simple("chips",i)).join("")}${addb("chips","tag")}</div>${edit?`<button data-act="photo">Change photo</button> <p class="mu">Name ${E("profile.name")} · Email ${E("profile.email")} · LinkedIn ${E("profile.linkedin")} · GitHub ${E("profile.github")}</p>`:`<div class="soc"><a href="mailto:${esc(P.email)}" aria-label="Email" title="Email">@</a><a href="${esc(url(P.linkedin))}" aria-label="LinkedIn" title="LinkedIn">in</a><a href="${esc(url(P.github))}" aria-label="GitHub" title="GitHub">GH</a></div>`}<p class="mu">Check out the cards below to learn more about me.</p></div></section>
+<div class="qc"><a href="#resume">Experience</a><a href="#projects">Projects</a><a href="#graph">Skill graph</a><button data-act="goint">Interests</button></div>
+<div class="two"><div class="card"><div class="lab">WHAT I DO</div>${D.does.map((x,i)=>`<div class="do"><span class="ic">${esc((x.t||"?")[0])}</span><div><b>${E("does."+i+".t")}</b><br><small>${E("does."+i+".s")}</small></div>${del("does",i)}</div>`).join("")}${addb("does","area")}</div>
+<div class="card"><div class="lab">SKILL GRAPH</div><div style="display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center"><div>${radial(true)}</div><div class="lg">${CATS.map(c=>`<span class="dot" style="background:${col(c)}"></span><span>${c}</span><b>${cnt(c)}</b>`).join("")}</div></div><p style="margin-top:12px"><a href="#graph">Explore the skill graph →</a></p></div></div>
+<h2 id="int">Interests</h2><div class="pills">${D.interests.map((_,i)=>simple("interests",i)).join("")}${addb("interests","interest")}</div>`}
+function resumeV(){return `<h2>Experience</h2>${cards("experience","experience")}<h2>Education</h2>${cards("education","school")}<h2>Certifications</h2><div class="card">${D.certs.map((_,i)=>`<p>${E("certs."+i)} ${del("certs",i)}</p>`).join("")}${addb("certs","certification")}</div>`}
+function render(){const v=view();$("#brand").textContent=D.profile.name;document.title=D.profile.name+" | Portfolio";$("#tabs").innerHTML=V.map(x=>`<a href="#${x}" class="${x==v?"on":""}" ${x==v?'aria-current="page"':""}>${VN[x]}</a>`).join("");
+$("#vw").innerHTML=v=="about"?aboutV():v=="resume"?resumeV():v=="projects"?`<h2>Projects</h2>${cards("projects","project")}`:v=="skills"?skillsV():graphV();
+$("#sked").hidden=!(edit&&v=="skills");if(edit&&v=="skills")skEd()}
+function skEd(){const o=n=>CATS.map(c=>`<option${c==n?" selected":""}>${c}</option>`).join(""),lv=n=>[1,2,3,4,5].map(x=>`<option${x==n?" selected":""}>${x}</option>`).join("");
+$("#sked").innerHTML=`<h2>Edit skills</h2><div class="card"><table class="ed"><tr><th>Category</th><th>Group</th><th>Skill</th><th>Lv</th><th>Status</th><th>Note</th><th></th></tr>${D.skills.map((s,i)=>`<tr><td><select data-sk="${i}" data-f="c">${o(s.c)}</select></td><td><input data-sk="${i}" data-f="g" value="${esc(s.g)}"></td><td><input data-sk="${i}" data-f="n" value="${esc(s.n)}"></td><td><select data-sk="${i}" data-f="l">${lv(s.l)}</select></td><td><select data-sk="${i}" data-f="s"><option value="have"${s.s=="have"?" selected":""}>Unlocked</option><option value="next"${s.s=="next"?" selected":""}>Next</option></select></td><td><input data-sk="${i}" data-f="d" value="${esc(s.d||"")}"></td><td><button data-act="delsk" data-i="${i}" aria-label="Delete skill">×</button></td></tr>`).join("")}</table><button class="add" data-act="addsk">+ Add skill</button></div>`}
+const st=m=>{const e=$("#st");if(e)e.textContent=m};
+function save(){clearTimeout(tm);tm=setTimeout(async()=>{if(!db){st("Not signed in, so changes stay in this tab only.");return}try{st("Saving…");await db.doc("site/main").set({json:JSON.stringify(D)});st("Saved.")}catch(e){st("Could not save. Only the site owner can save changes.")}},700)}
+const skChange=t=>{const s=D.skills[+t.dataset.sk];s[t.dataset.f]=t.value;s.l=Math.min(5,Math.max(1,+s.l||1));const y=window.scrollY;$("#vw").innerHTML=view()=="skills"?skillsV():"";window.scrollTo(0,y);save()};
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.p){put(t.dataset.p,t.textContent);if(t.dataset.p=="profile.name")$("#brand").textContent=t.textContent;save()}else if(t.dataset.sk!==undefined&&t.tagName=="INPUT")skChange(t)});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.sk!==undefined&&t.tagName=="SELECT")skChange(t)});
+document.addEventListener("paste",e=>{if(e.target.isContentEditable){e.preventDefault();document.execCommand("insertText",false,(e.clipboardData.getData("text/plain")||"").replace(/\s+/g," "))}});
+document.addEventListener("keydown",e=>{const a=e.target.dataset?.act;if((e.key=="Enter"||e.key==" ")&&(a=="sk"||a=="cat")){e.preventDefault();act(e.target)}if(e.key=="Enter"&&e.target.isContentEditable)e.preventDefault()});
+document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(t)act(t)});
+window.addEventListener("hashchange",()=>{sel=-1;render();window.scrollTo(0,0)});
+function act(t){const a=t.dataset.act,i=+t.dataset.i,k=t.dataset.a;
+if(a=="edit"){edit=true;$("#bar").hidden=false;$("#adm").hidden=true;render()}
+else if(a=="done"){edit=false;$("#bar").hidden=true;$("#adm").hidden=!db;render()}
+else if(a=="theme"){const d=document.documentElement.dataset.theme=="dark"?"light":"dark";document.documentElement.dataset.theme=d;try{localStorage.setItem("th",d)}catch(e){}}
+else if(a=="tog"){open[t.dataset.k]=!open[t.dataset.k];render()}
+else if(a=="scat"){scat=t.dataset.n;render()}
+else if(a=="cat"){gcat=gcat==t.dataset.n?"":t.dataset.n;render()}
+else if(a=="sk"){sel=i;const y=window.scrollY;render();window.scrollTo(0,y)}
+else if(a=="sort"){sm=t.dataset.m;render()}
+else if(a=="gm"){gm=t.dataset.m;render()}
+else if(a=="goint"){$("#int")?.scrollIntoView()}
+else if(a=="add"){D[k].push(k=="experience"||k=="education"?{title:"New entry",org:"Organization",when:"Dates",stack:"Location",text:"Details."}:k=="projects"?{title:"New project",when:"Date",stack:"Tools",text:"What I built."}:k=="does"?{t:"New area",s:"Details"}:"New");render();save()}
+else if(a=="del"){D[k].splice(i,1);render();save()}
+else if(a=="addsk"){D.skills.push({c:"Software",g:"Group",n:"New skill",l:1,s:"next",d:""});skEd();render();save()}
+else if(a=="delsk"){D.skills.splice(i,1);sel=-1;skEd();render();save()}
+else if(a=="photo")$("#file").click();
+else if(a=="copy"){navigator.clipboard?.writeText(JSON.stringify(D)).then(()=>st("Site data copied."),()=>st("Could not copy."))}
+else if(a=="reset"){if(!rs){rs=1;st("Click Reset again to restore the starter content.");setTimeout(()=>{rs=0},4000)}else{D=structuredClone(D0);rs=0;render();save()}}}
+$("#file").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,320/Math.min(im.width,im.height));c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);D.profile.photo=c.toDataURL("image/jpeg",.8);URL.revokeObjectURL(u);render();save()};im.src=u});
+const norm=j=>{const d=structuredClone(D0);Object.keys(j).forEach(k=>{d[k]=k=="profile"?{...d.profile,...j.profile}:j[k]});d.does=d.does.map(x=>typeof x=="string"?{t:x,s:""}:x);d.skills.forEach(s=>{s.d=s.d||""});return d};
+try{const th=localStorage.getItem("th");if(th)document.documentElement.dataset.theme=th}catch(e){}
+render();
+(async()=>{try{const c=window.claude&&await claude.use("db");if(!c)return;db=c;$("#adm").hidden=edit;const s=await c.doc("site/main").get();if(s.exists&&!edit){D=norm(JSON.parse(s.data().json));render()}}catch(e){}})();
+</script>
+</body>
+</html>
